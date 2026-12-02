@@ -351,15 +351,15 @@ struct EEPROM {
 const static struct EEPROM eepromlist[] = {
   { "24c01",   128,     8,  1, 0x00}, // 16 pages of 8 bytes each = 128 bytes
   { "24c02",   256,     8,  1, 0x00}, // 32 pages of 8 bytes each = 256 bytes
-  { "24c04",   512,    16,  1, 0x01}, // 32 pages of 16 bytes each = 512 bytes
-  { "24c08",   1024,   16,  1, 0x03}, // 64 pages of 16 bytes each = 1024 bytes
-  { "24c16",   2048,   16,  1, 0x07}, // 128 pages of 16 bytes each = 2048 bytes
+  { "24c04",   512,    16,  1, 0x00}, // 32 pages of 16 bytes each = 512 bytes
+  { "24c08",   1024,   16,  1, 0x00}, // 64 pages of 16 bytes each = 1024 bytes
+  { "24c16",   2048,   16,  1, 0x00}, // 128 pages of 16 bytes each = 2048 bytes
   { "24c32",   4096,   32,  2, 0x00}, // 32kbit = 4kbyte
   { "24c64",   8192,   32,  2, 0x00},
   { "24c128",  16384,  32/*64*/,  2, 0x00},
   { "24c256",  32768,  32/*64*/,  2, 0x00},
   { "24c512",  65536,  32/*128*/, 2, 0x00},
-  { "24c1024", 131072, 32/*128*/, 2, 0x01},
+  { "24c1024", 131072, 32/*128*/, 2, 0x00},
   { 0, 0, 0, 0 }
 };
 
