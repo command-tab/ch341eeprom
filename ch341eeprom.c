@@ -103,6 +103,7 @@ int main(int argc, char **argv) {
                      if(eeprom_info.addr > 7) {
                        fprintf(stderr, "chip select should probably be between 0 and 7 but continuing anyway");
                      }
+                     break;
             case 'p': if(strstr(optarg, "low"))
                         speed = CH341_I2C_LOW_SPEED;
                       else if(strstr(optarg, "fast"))
