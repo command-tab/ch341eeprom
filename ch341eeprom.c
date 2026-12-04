@@ -39,6 +39,7 @@ int main(int argc, char **argv) {
     struct libusb_device_handle *devHandle = NULL;
     char *filename = NULL, eepromname[12], operation = 0;
     uint32_t speed = CH341_I2C_STANDARD_SPEED;
+    uint8_t chip_select = 0, chip_select_set = FALSE;
     uint8_t *verifybuf;
     uint8_t verify_failed = FALSE;
     FILE *fp;
@@ -99,8 +100,9 @@ int main(int argc, char **argv) {
                         strncpy(eepromname, optarg, 10);
                       break;
             case 'c':
-                     eeprom_info.addr = (uint8_t) atoi(optarg);
-                     if(eeprom_info.addr > 7) {
+                     chip_select = (uint8_t) atoi(optarg);
+                     chip_select_set = TRUE;
+                     if(chip_select > 7) {
                        fprintf(stderr, "chip select should probably be between 0 and 7 but continuing anyway");
                      }
                      break;
@@ -152,6 +154,12 @@ int main(int argc, char **argv) {
                       fprintf(stderr, "%s", usage_msg);
                       goto shutdown;
         }
+    }
+
+    // Apply -c here, after the option loop, so that -s (which copies the
+    // whole eepromlist entry) can't overwrite it, whatever the option order.
+    if(chip_select_set) {
+      eeprom_info.addr = chip_select;
     }
 
     debugout = (debug == TRUE) ? stdout : fopen("/dev/null","w");
